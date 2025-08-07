@@ -270,9 +270,12 @@ async def premium_register(ctx, steam_id_input: str):
 
 # --- Admin Befehle ---
 @bot.command(name='leaderboard', aliases=['rangliste'])
-@commands.has_permissions(administrator=True)
 async def leaderboard(ctx, top_n: typing.Optional[int] = None):
     """Zeigt eine Rangliste der Spieler basierend auf ihrer Erfahrung an."""
+    # Prüfen, ob der User Admin ist. Wenn nicht, wird die Top-N-Anzahl auf 10 festgelegt.
+    if not ctx.author.guild_permissions.administrator:
+        top_n = 10
+
     if top_n is not None and top_n <= 0:
         await ctx.send("Bitte gib eine positive Zahl an.")
         return
@@ -566,7 +569,7 @@ async def admin_hilfe(ctx):
         color=discord.Color.blue()
     )
     embed.add_field(name="`!premium_register <SteamID64>`", value="Registriert die eigene SteamID64 für den Premium-Status.\n*(User-Befehl, zur Vollständigkeit gelistet)*", inline=False)
-    embed.add_field(name="`!leaderboard [Anzahl]` oder `!rangliste [Anzahl]`", value="Zeigt eine Rangliste der Spieler basierend auf XP.\nOhne `Anzahl` alle, mit `Anzahl` (z.B. `10`) die Top X.", inline=False)
+    embed.add_field(name="`!leaderboard [Anzahl]` oder `!rangliste [Anzahl]`", value="Zeigt eine Rangliste der Spieler. Admins können mit `[Anzahl]` die Top X bestimmen oder ohne `Anzahl` alle Spieler sehen. User sehen immer die Top 10.", inline=False)
     embed.add_field(name="`!admin_add_premium <@User> <SteamID64>`", value="Fügt einen User manuell hinzu oder reaktiviert ihn.", inline=False)
     embed.add_field(name="`!admin_remove_premium_by_discord <@User>`", value="Deaktiviert den Premium-Status für einen Discord-User.", inline=False)
     embed.add_field(name="`!admin_remove_premium_by_steamid <SteamID64>`", value="Deaktiviert den Premium-Status für die zugehörige SteamID.", inline=False)
